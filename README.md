@@ -110,7 +110,8 @@ You need:
   ```
   Without it, `tools/dev/bench.env` (`BENCH_WIFI_*`) is used.
 - A USB keyboard, the joystick-port test harness that holds all twelve lines
-  low, and an Atari Mega ST or Mega STE to power the board.
+  low, an Atari Mega ST or Mega STE to power the board during the test, and a
+  micro-USB power supply or computer to read the result.
 
 Steps:
 
@@ -132,11 +133,18 @@ Steps:
    ports, and power on the computer. Type `a`, `b`, `c`, `d` and `e` on the
    keyboard, and leave the harness in for at least 10 seconds. Do not press
    CONFIG: that ends the test as a failure.
-5. Once both checks have passed, the board saves the result and starts the
-   configuration app on the bench Wi-Fi. From a computer on that network, open
-   `http://souffle.local/factory.shtml`: it shows PASS or FAIL, the keys
-   typed, the keyboard's USB ID, how long the lines were held, and each line.
-6. Press **Factory reset** on that page and confirm. The board erases the factory
+5. As soon as both checks have passed, the board saves the result and the
+   test is over: both LEDs stay on for a PASS, and blink for a FAIL. The
+   keyboard keeps working.
+6. Power off the computer, unplug the Souffle from it and plug its micro-USB
+   into a USB power supply or computer. The Atari's keyboard port cannot power
+   the Wi-Fi radio, so the result can only be read on micro-USB power. The
+   board starts the configuration app on the bench Wi-Fi. From a computer on
+   that network, open `http://souffle.local/factory.shtml`: it shows PASS or
+   FAIL, the keys typed, the keyboard's USB ID, how long the lines were held,
+   and each line. If you unplug the board before the test is over, nothing is
+   saved and it starts the test again on its next power-on.
+7. Press **Factory reset** on that page and confirm. The board erases the factory
    settings and the bench Wi-Fi and comes back as a new Souffle, on its own
    access point.
 
