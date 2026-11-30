@@ -1,6 +1,6 @@
 # Changelog
 
-## v1.3.0 (2026-11-26) - release
+## v1.3.0 (2026-11-30) - release
 
 Drag-and-drop installs finish on their own, USB keyboards can click the
 mouse, settings survive firmware updates reliably, and Souffle boards get a
@@ -18,9 +18,10 @@ keyboard firmware.
   installer at webflash.sidecartridge.com.
 - **Souffle factory test.** A factory image (built on the bench, never
   published) starts the board in USB mode with a test that checks the USB
-  keyboard (the keys a to e) and all twelve joystick lines, stores the result
-  and hands over to the configuration app. A hidden page,
-  `http://souffle.local/factory.shtml`, shows the result. Normal boards are
+  keyboard (the keys a to e) and all twelve joystick lines on the Atari's
+  power, stores the result and shows PASS or FAIL on the LEDs. Powered next
+  from its micro-USB, the board starts the configuration app, and a hidden
+  page, `http://souffle.local/factory.shtml`, shows the result. Normal boards are
   unaffected: the test only runs when the factory image turns it on.
 
 ### What's fixed
