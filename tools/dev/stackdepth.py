@@ -36,7 +36,8 @@ for root, _, files in os.walk(bdir):
         for t, label in node_re.findall(txt):
             m = re.search(r'\\n(\d+) bytes', label)
             if m:
-                frames[t] = int(m.group(1))
+                # compiled twice (an app and its libraries): the largest counts
+                frames[t] = max(frames.get(t, 0), int(m.group(1)))
                 sources[t] = label.split('\\n')[1].rsplit(':', 2)[0]
                 name = t.split(':')[-1]
                 defs_by_name[name].append(t)
